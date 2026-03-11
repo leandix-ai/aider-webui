@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aider-webui"
+dynamic = ["version"]
+description = "A modern web interface for Aider CLI — split-view Chat UI + Terminal."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    {name = "LX_Aider Contributors"},
+]
+keywords = ["aider", "webui", "ai", "coding", "assistant", "terminal"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Web Environment",
+    "Framework :: FastAPI",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: User Interfaces",
+]
+dependencies = [
+    "nicegui>=3.8.0",
+    "python-dotenv>=1.0.0",
+    "pywinpty>=2.0.0; sys_platform == 'win32'",
+    "watchdog>=3.0.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.urls]
+Homepage = "https://github.com/LX-Aider/aider-webui"
+Repository = "https://github.com/LX-Aider/aider-webui"
+
+[project.scripts]
+aider-webui = "aider_webui.main:run"
+
+[tool.setuptools.dynamic]
+version = {attr = "aider_webui.__version__"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+aider_webui = ["static/**"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

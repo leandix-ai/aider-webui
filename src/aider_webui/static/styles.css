@@ -1,0 +1,847 @@
+/* ═══════════════════════════════════════════════════════════
+   WebUI for Aider CLI — Dark Theme Styles
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Reset & Base ─────────────────────────────────────────── */
+:root {
+    --bg-primary: #0d1117;
+    --bg-secondary: #161b22;
+    --bg-tertiary: #1c2128;
+    --bg-chat: #13171e;
+    --border-color: #30363d;
+    --text-primary: #e6edf3;
+    --text-secondary: #8b949e;
+    --text-muted: #6e7681;
+    --accent: #58a6ff;
+    --accent-dim: #1f6feb;
+    --accent-glow: rgba(88, 166, 255, 0.15);
+    --user-bubble: #1c3a5f;
+    --assistant-bubble: #1c2d3f;
+    --success: #3fb950;
+    --warning: #d29922;
+    --danger: #f85149;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --font-mono: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+}
+
+/* ── NiceGUI Overrides ────────────────────────────────────── */
+.nicegui-content {
+    padding: 0 !important;
+    height: 100vh !important;
+}
+
+.q-page {
+    padding: 0 !important;
+    height: 100vh !important;
+}
+
+/* ── Main Layout Container ────────────────────────────────── */
+.main-container {
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-primary);
+}
+
+/* ── Header Bar ───────────────────────────────────────────── */
+.header-bar {
+    height: 42px;
+    min-height: 42px;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    gap: 12px;
+    z-index: 10;
+}
+
+.header-logo {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.5px;
+}
+
+.header-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--success);
+    box-shadow: 0 0 6px var(--success);
+    animation: pulse-dot 2s ease-in-out infinite;
+    transition: background 0.3s, box-shadow 0.3s;
+}
+
+.header-dot.busy {
+    background: var(--warning);
+    box-shadow: 0 0 6px var(--warning);
+    animation: pulse-dot-busy 0.8s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+
+@keyframes pulse-dot-busy {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.3); }
+}
+
+.header-status {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+/* Disabled send button */
+.chat-input-area .q-btn[disabled] {
+    opacity: 0.3 !important;
+    cursor: not-allowed !important;
+}
+
+/* ── Splitter ─────────────────────────────────────────────── */
+.q-splitter {
+    height: calc(100vh - 42px) !important;
+}
+
+.q-splitter__separator {
+    background: var(--border-color) !important;
+    width: 3px !important;
+    transition: background 0.2s;
+}
+
+.q-splitter__separator:hover {
+    background: var(--accent) !important;
+}
+
+.q-splitter__panel {
+    overflow: hidden !important;
+}
+
+/* ── Chat Panel ───────────────────────────────────────────── */
+.chat-panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: var(--bg-chat);
+}
+
+.chat-header {
+    height: 44px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border-color);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    scroll-behavior: smooth;
+}
+
+.chat-messages::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chat-messages::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 3px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+
+/* ── Chat Message Bubbles ─────────────────────────────────── */
+.chat-msg {
+    max-width: 95%;
+    padding: 10px 14px;
+    border-radius: var(--radius);
+    font-size: 13.5px;
+    line-height: 1.6;
+    animation: msg-in 0.3s ease-out;
+}
+
+@keyframes msg-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.chat-msg.user {
+    align-self: flex-end;
+    background: var(--user-bubble);
+    border: 1px solid rgba(88, 166, 255, 0.2);
+    color: var(--text-primary);
+}
+
+.chat-msg.assistant {
+    align-self: flex-start;
+    background: var(--assistant-bubble);
+    border: 1px solid rgba(48, 54, 61, 0.6);
+    color: var(--text-primary);
+}
+
+.chat-msg .msg-role {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+    color: var(--text-muted);
+}
+
+.chat-msg.user .msg-role {
+    color: var(--accent);
+}
+
+.chat-msg.assistant .msg-role {
+    color: var(--success);
+}
+
+/* Markdown inside messages */
+.chat-msg pre {
+    background: var(--bg-primary) !important;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 10px;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    margin: 8px 0;
+}
+
+.chat-msg code {
+    background: rgba(110, 118, 129, 0.2);
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+}
+
+.chat-msg pre code {
+    background: none;
+    padding: 0;
+}
+
+/* ── Empty State ──────────────────────────────────────────── */
+.chat-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--text-muted);
+    gap: 8px;
+}
+
+.chat-empty-icon {
+    font-size: 40px;
+    opacity: 0.3;
+}
+
+.chat-empty-text {
+    font-size: 13px;
+}
+
+/* ── Typing Indicator ─────────────────────────────────────── */
+.typing-indicator {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.typing-dots {
+    display: flex;
+    gap: 3px;
+}
+
+.typing-dots span {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    animation: typing-bounce 1.4s infinite;
+}
+
+.typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typing-bounce {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+    30% { transform: translateY(-4px); opacity: 1; }
+}
+
+/* ── Chat Input ───────────────────────────────────────────── */
+.chat-input-area {
+    padding: 12px;
+    border-top: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+}
+
+.chat-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 4px 8px;
+    transition: border-color 0.2s;
+}
+
+.chat-input-wrapper:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.chat-input-wrapper.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* NiceGUI input overrides */
+.chat-input-area .q-field__control {
+    background: transparent !important;
+}
+
+.chat-input-area .q-field__native {
+    color: var(--text-primary) !important;
+    font-size: 13.5px !important;
+}
+
+.chat-input-area .q-field--outlined .q-field__control::before {
+    border: none !important;
+}
+
+/* ── Terminal Panel ───────────────────────────────────────── */
+.terminal-panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    background: var(--bg-primary);
+    overflow: hidden;
+}
+
+.terminal-header {
+    height: 44px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+}
+
+.terminal-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.terminal-container {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+/* xterm.js overrides — force fill container */
+.terminal-container > div {
+    position: absolute !important;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.terminal-container .xterm {
+    height: 100% !important;
+    width: 100% !important;
+}
+
+.terminal-container .xterm-viewport::-webkit-scrollbar {
+    width: 6px;
+}
+
+.terminal-container .xterm-viewport::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.terminal-container .xterm-viewport::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 3px;
+}
+
+/* ── File Picker Dialog ──────────────────────────────────── */
+.file-picker-card {
+    background: var(--bg-secondary) !important;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius) !important;
+    width: 900px !important;
+    max-width: 90vw !important;
+    max-height: 80vh !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(88, 166, 255, 0.08) !important;
+}
+
+.file-picker-header {
+    display: flex;
+    align-items: center;
+    padding: 16px 20px 8px;
+    gap: 8px;
+}
+
+.file-picker-title-icon {
+    color: var(--accent) !important;
+    font-size: 22px !important;
+}
+
+.file-picker-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: 0.3px;
+}
+
+.file-picker-separator {
+    background: var(--border-color) !important;
+    margin: 0 !important;
+}
+
+.file-picker-info {
+    padding: 8px 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.file-picker-root-label {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+}
+
+.file-picker-tree-area {
+    min-height: 0;
+    padding: 8px 12px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Tree node styling */
+.file-picker-tree-area .q-tree__node-header {
+    padding: 3px 8px !important;
+    border-radius: var(--radius-sm) !important;
+    transition: background 0.15s ease;
+}
+
+.file-picker-tree-area .q-tree__node-header:hover {
+    background: rgba(88, 166, 255, 0.08) !important;
+}
+
+.file-picker-tree-area .q-tree__node-header-content {
+    color: var(--text-primary) !important;
+    font-size: 13px !important;
+}
+
+/* Folder icon color */
+.file-picker-tree-area .q-tree__icon {
+    color: var(--warning) !important;
+}
+
+/* Selected / focused tree node — prominent highlight for keyboard nav */
+.file-picker-tree-area .q-tree__node--selected > .q-tree__node-header {
+    background: rgba(88, 166, 255, 0.25) !important;
+    border-left: 3px solid var(--accent) !important;
+    box-shadow: inset 0 0 0 1px rgba(88, 166, 255, 0.3) !important;
+    border-radius: var(--radius-sm) !important;
+}
+
+.file-picker-tree-area .q-tree__node--selected > .q-tree__node-header .q-tree__node-header-content {
+    color: #fff !important;
+    font-weight: 600 !important;
+}
+
+/* Checkbox styling in tree */
+.file-picker-tree-area .q-checkbox__inner {
+    color: var(--accent) !important;
+}
+
+.file-picker-footer {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    gap: 8px;
+}
+
+/* Footer confirm button glow */
+.file-picker-footer .q-btn--unelevated {
+    box-shadow: 0 0 12px rgba(88, 166, 255, 0.2);
+    transition: box-shadow 0.2s ease;
+}
+
+.file-picker-footer .q-btn--unelevated:hover {
+    box-shadow: 0 0 20px rgba(88, 166, 255, 0.35);
+}
+
+/* ── File Picker Body — Two-Column Layout ────────────────── */
+.file-picker-body {
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 0 !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+    max-height: 55vh;
+}
+
+.file-picker-body > .file-picker-tree-area {
+    flex: 0 0 340px !important;
+    width: 340px !important;
+    max-width: 340px !important;
+    min-width: 340px !important;
+    border-right: 1px solid var(--border-color);
+}
+
+/* ── File Preview Panel (Right Column) ───────────────────── */
+.file-preview-panel {
+    flex: 1 1 0 !important;
+    min-width: 0;
+    display: flex !important;
+    flex-direction: column !important;
+    background: var(--bg-primary);
+    overflow: hidden !important;
+    padding: 0 !important;
+    gap: 0 !important;
+}
+
+/* Ensure NiceGUI column inside preview panel fills it */
+.file-preview-panel > .nicegui-column {
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+}
+
+.file-preview-header {
+    padding: 12px 16px 8px;
+    gap: 4px !important;
+    flex-shrink: 0;
+}
+
+.file-preview-filename {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.file-preview-meta {
+    font-size: 11.5px;
+    color: var(--text-secondary);
+    min-height: 18px;
+}
+
+.file-preview-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.file-preview-meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11.5px;
+    color: var(--text-secondary);
+}
+
+.file-preview-meta-label {
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+}
+
+/* Preview content scroll area */
+.file-preview-content {
+    flex: 1 !important;
+    min-height: 100px;
+    overflow-y: auto !important;
+    overflow-x: auto !important;
+}
+
+.file-preview-content::-webkit-scrollbar {
+    width: 5px;
+}
+
+.file-preview-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.file-preview-content::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 3px;
+}
+
+.file-preview-content::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+
+/* Code container */
+.file-preview-code {
+    min-height: 100%;
+}
+
+/* Preformatted code block */
+.file-preview-pre {
+    margin: 0;
+    padding: 10px 14px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--text-primary);
+    background: transparent;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    max-width: 100%;
+    tab-size: 4;
+}
+
+.file-preview-pre code {
+    font-family: inherit;
+    font-size: inherit;
+    background: none;
+    padding: 0;
+    color: inherit;
+}
+
+/* Empty / placeholder state */
+.file-preview-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    min-height: 180px;
+    padding: 24px;
+    color: var(--text-muted);
+    text-align: center;
+    gap: 8px;
+    font-size: 13px;
+}
+
+.file-preview-empty-icon {
+    font-size: 36px;
+    opacity: 0.4;
+}
+
+/* Binary file info */
+.file-preview-binary-info {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-top: 4px;
+    font-family: var(--font-mono);
+}
+
+/* Truncation notice */
+.file-preview-truncated {
+    padding: 6px 14px;
+    font-size: 11px;
+    color: var(--text-muted);
+    background: rgba(88, 166, 255, 0.05);
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+}
+
+/* ── Command Palette ─────────────────────────────────────── */
+
+/* Force the Quasar dialog inner container to not stretch the card */
+.q-dialog__inner:has(.cmd-palette) {
+    align-items: center !important;
+}
+
+.cmd-palette {
+    background: var(--bg-secondary) !important;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius) !important;
+    width: 480px !important;
+    min-width: 480px !important;
+    max-width: 480px !important;
+    max-height: 70vh !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55),
+                0 0 0 1px rgba(88, 166, 255, 0.08) !important;
+    padding: 0 !important;
+    margin-top: 60px !important;
+    z-index: 9999;
+    animation: cmd-palette-in 0.18s ease-out;
+}
+
+/* Prevent any NiceGUI column inside from growing wider */
+.cmd-palette > .nicegui-column,
+.cmd-palette > div {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+@keyframes cmd-palette-in {
+    from { opacity: 0; transform: translateY(-12px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Filter input */
+.cmd-palette-filter {
+    width: 100%;
+    padding: 4px 0 0 0;
+    margin: 0 !important;
+}
+
+.cmd-palette-filter .q-field__control {
+    background: var(--bg-tertiary) !important;
+    border-radius: 0 !important;
+}
+
+.cmd-palette-filter .q-field__native {
+    color: var(--text-primary) !important;
+    font-size: 14px !important;
+    font-family: var(--font-mono) !important;
+    padding-left: 16px !important;
+}
+
+.cmd-palette-filter .q-field--outlined .q-field__control::before {
+    border: none !important;
+    border-bottom: 1px solid var(--border-color) !important;
+    border-radius: 0 !important;
+}
+
+.cmd-palette-filter .q-field--outlined .q-field__control::after {
+    display: none !important;
+}
+
+/* Scrollable command list */
+.cmd-palette-list {
+    width: 100% !important;
+    max-height: 55vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 6px 0;
+}
+
+.cmd-palette-list::-webkit-scrollbar {
+    width: 5px;
+}
+
+.cmd-palette-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.cmd-palette-list::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 3px;
+}
+
+/* Individual command item */
+.cmd-palette-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 16px;
+    cursor: pointer;
+    transition: background 0.12s ease;
+    user-select: none;
+}
+
+/* NiceGUI wraps html() in a div — make it flex too */
+.cmd-palette-item > div,
+.cmd-palette-item .nicegui-html {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    width: 100% !important;
+}
+
+.cmd-palette-item:hover,
+.cmd-palette-item.active {
+    background: rgba(88, 166, 255, 0.1);
+}
+
+.cmd-palette-item.active {
+    border-left: 2px solid var(--accent);
+}
+
+.cmd-palette-icon {
+    font-size: 15px;
+    width: 22px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.cmd-palette-cmd {
+    font-family: var(--font-mono);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--accent);
+    min-width: 90px;
+    flex-shrink: 0;
+}
+
+.cmd-palette-desc {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
